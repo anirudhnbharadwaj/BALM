@@ -47,7 +47,7 @@ slice to a fixed budget of `K` tokens:
 
 1. **Hierarchical local matching.** Three rounds of bipartite matching on nested
    lattices (strides 1, 2, 4): a token may only merge into a coarser-lattice token in
-   its 3×3 neighbourhood at that scale. Groups stay compact and can grow (flat
+   its 3×3 neighborhood at that scale. Groups stay compact and can grow (flat
    background collapses into large groups), so the budget can go down to 4 tokens. A
    merged token's RoPE position is its members' centroid.
 2. **Learned tumor prior.** A 769-parameter linear probe on the normalized block-0
@@ -102,7 +102,7 @@ boundary-level evaluation on 3D MRI.
 
 Batch of 32 slices; Macro Dice pooled over 187 patients.
 
-| Method | Tokens | ms | Speed-up | Macro Dice | WT / TC / ET Dice |
+| Method | Tokens | ms | Speedup | Macro Dice | WT / TC / ET Dice |
 |---|---|---|---|---|---|
 | Full model | 225 | 43.8 | 1.00× | 0.8346 | 0.879 / 0.865 / 0.760 |
 | **BALM** | 144 | 34.3 | 1.28× | **0.8347** | 0.879 / 0.865 / 0.760 |
@@ -148,7 +148,7 @@ most 2% slower; per-patient paired tests (patients better, of 187).
 | 192 px | 32.0 | 0.751 | 121 tok. | 32.1 | **0.835** | 180 / 178 / 177 | 182 / 179 / 173 |
 | 208 px | 36.3 | 0.760 | 121 tok. | 32.1 | **0.835** | 182 / 180 / 179 | 179 / 182 / 178 |
 
-All listed Dice and surface-Dice differences favour BALM with Holm-adjusted p < 1e-4.
+All listed Dice and surface-Dice differences favor BALM with Holm-adjusted p < 1e-4.
 Only below ~24 ms (BALM 25 tokens vs 112 px) does BALM stop winning WT Dice
 (91 better / 95 worse, p = 0.88); it still wins TC and ET there.
 
@@ -264,8 +264,8 @@ the same Dice as BALM 100 at that checkpoint.)
 
 - **Main claim holds.** From 24 ms upward BALM exceeds lower resolution by 0.075–0.118
   Dice; lower resolution gains slightly more from the better checkpoint, so the margins
-  shrink by at most 0.015. At the lowest budget (23.5 ms) WT Dice now favours lower
-  resolution (−0.025, p = 0.012) while TC and ET still favour BALM by 0.15 and 0.20.
+  shrink by at most 0.015. At the lowest budget (23.5 ms) WT Dice now favors lower
+  resolution (−0.025, p = 0.012) while TC and ET still favor BALM by 0.15 and 0.20.
 - **BALM 100 vs full model.** 6-epoch: +0.0001; 8-epoch: −0.0004, small but consistent
   (WT lower for 132 of 187 patients, p = 1e-8). The accurate statement for both
   checkpoints is that BALM 100 stays within 0.001 of the full model.
@@ -298,7 +298,7 @@ stays private (not committed).
   resolution's (6.6 vs 7.8 mm at the 100-token pairing), but the mean is higher (17.6 vs
   11.8 mm) because of a minority of patients with a distant false positive. Per patient
   BALM's WT HD95 is lower for 104–120 of 187 patients at the 144–208 px pairings; the
-  mean difference favours lower resolution, significant only at 144 px (p = 0.013) and
+  mean difference favors lower resolution, significant only at 144 px (p = 0.013) and
   208 px (p = 0.049). With the 8-epoch checkpoint the gap largely disappears (mean WT
   HD95 12.4 mm for BALM 100 vs 12.6 mm at 176 px; mean differences −0.9 to +1.6 mm
   across pairings).

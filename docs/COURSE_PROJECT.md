@@ -2,7 +2,7 @@
 
 **Course:** CAP 6411 — Computer Vision Systems, Fall 2026  
 **Topic:** #2 — Content-adaptive token merging for dense & geometric foundation models  
-**Team:** Jordan Becci, Anirudh Narasimha Bharadwaj, Faramarz Aboutalebi, and Geno
+**Team:** Jordan Becci, Anirudh Narasimha Bharadwaj, Faramarz Aboutalebi, and Michael Nepywoda
 
 ## Project Goal
 
